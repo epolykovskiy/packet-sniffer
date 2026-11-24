@@ -20,6 +20,8 @@ public:
     void stop();
     void handlePacket(const PacketInfo &packet);
 
+    std::vector<DeviceInfo> listDevices() const;
+
     CaptureState state() const;
 
 signals:
