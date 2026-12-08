@@ -109,3 +109,5 @@ PacketTableModel, MainWindow.
 - [UML-диаграммы](docs/uml/) — вариантов использования, классов, последовательности;
 - [CONTRIBUTING.md](CONTRIBUTING.md) — ветки, коммиты, слияния, стиль кода;
 - [GLOSSARY.md](GLOSSARY.md) — термины предметной области.
+
+[План тестирования приложения](docs/testing/README.md)
