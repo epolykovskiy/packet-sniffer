@@ -1,25 +1,40 @@
 #pragma once
 
 #include "sniffer/packet_info.h"
-
-#include <cstdint>
+#include <array>
+#include <map>
 
 namespace sniffer {
 
+struct Traffic {
+    std::uint64_t packets = 0;
+    std::uint64_t bytes = 0;
+
+    void add(std::uint32_t length) {
+        ++packets;
+        bytes += length;
+    }
+};
+
+struct AddressTraffic {
+    Traffic sent;
+    Traffic received;
+};
+
 struct StatisticsSnapshot {
-    std::uint64_t totalPackets = 0;
-    std::uint64_t totalBytes = 0;
+    Traffic total;
+    std::array<Traffic, 5> protocols{};
+    std::map<std::string, AddressTraffic> addresses;
 };
 
 class Statistics {
 public:
     void update(const PacketInfo &info);
-    StatisticsSnapshot snapshot() const;
+    const StatisticsSnapshot &snapshot() const;
     void reset();
 
 private:
-    std::uint64_t totalPackets_ = 0;
-    std::uint64_t totalBytes_ = 0;
+    StatisticsSnapshot data_;
 };
 
 }

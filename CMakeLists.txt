@@ -44,3 +44,4 @@ add_executable(sniffer ${SNIFFER_SOURCES})
 
 target_compile_options(sniffer PRIVATE -Wall -Wextra)
 target_link_libraries(sniffer PRIVATE sniffer::core Qt6::Widgets PCAP::PCAP Threads::Threads)
+target_link_libraries(sniffer_core PUBLIC PCAP::PCAP)
