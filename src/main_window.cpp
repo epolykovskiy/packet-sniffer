@@ -39,7 +39,7 @@ QString stateText(sniffer::CaptureState state) {
 
 namespace sniffer {
 
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
+MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), controller_(this) {
     setWindowTitle(QStringLiteral("Сетевой сниффер пакетов"));
     resize(1050, 650);
 
