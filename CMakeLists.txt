@@ -31,7 +31,6 @@ set(SNIFFER_SOURCES
     src/capture_controller.cpp
     src/packet_table_model.cpp
     src/main_window.cpp
-    src/main.cpp
 )
 
 add_library(sniffer_core STATIC ${SNIFFER_CORE_SOURCES})
@@ -40,7 +39,17 @@ add_library(sniffer::core ALIAS sniffer_core)
 target_include_directories(sniffer_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_options(sniffer_core PRIVATE -Wall -Wextra)
 
-add_executable(sniffer ${SNIFFER_SOURCES})
+add_executable(sniffer src/main.cpp ${SNIFFER_SOURCES})
 
 target_compile_options(sniffer PRIVATE -Wall -Wextra)
 target_link_libraries(sniffer PRIVATE sniffer::core Qt6::Widgets PCAP::PCAP Threads::Threads)
+target_link_libraries(sniffer_core PUBLIC PCAP::PCAP)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(session_checks tests/session_checks.cpp ${SNIFFER_SOURCES})
+    target_compile_options(session_checks PRIVATE -Wall -Wextra)
+    target_link_libraries(session_checks PRIVATE sniffer::core Qt6::Widgets Threads::Threads)
+    add_test(NAME session_checks COMMAND session_checks)
+    set_tests_properties(session_checks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+endif()
